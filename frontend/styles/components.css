@@ -1066,20 +1066,35 @@ textarea.field-control {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 24px;
     background: var(--page);
     color: var(--text-secondary);
 }
 
 .app-loading-screen img {
-    width: 80px;
-    height: 80px;
+    width: min(280px, 72vw);
+    height: 185px;
     object-fit: contain;
 }
 
-.app-loading-screen .spinner {
-    width: 30px;
-    height: 30px;
+.loading-progress {
+    width: min(320px, 72vw);
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line);
+}
+
+.loading-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2563eb 0%, #020617 100%);
+    transition: width 180ms ease-out;
+}
+
+.app-loading-screen .loading-progress-static .loading-progress-fill {
+    animation: startup-progress 3s ease-out forwards;
 }
 
 .not-found-page {
@@ -1212,9 +1227,15 @@ textarea.field-control {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .app-loading-screen .spinner {
-        animation: none;
+    .app-loading-screen .loading-progress-fill {
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
     }
+}
+
+@keyframes startup-progress {
+    from { width: 0; }
+    to { width: 90%; }
 }
 
 @keyframes spin {

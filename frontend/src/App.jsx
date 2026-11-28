@@ -23,16 +23,30 @@ const pageTemplates = {
   '/pages/upload': () => import('./templates/upload.html?raw')
 };
 
+const startupTemplates = Object.entries(pageTemplates)
+  .filter(([pathname]) => pathname === '/' || (pathname.endsWith('.html') && pathname !== '/index.html'))
+  .map(([, loadTemplate]) => loadTemplate);
+const minimumStartupDuration = 3000;
+
 function getPageTemplateLoader(pathname) {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   return pageTemplates[normalizedPath];
 }
 
-function LoadingScreen() {
+function LoadingScreen({ progress = 0 }) {
   return (
     <div className="app-loading-screen" role="status" aria-label="Chargement d’EduVault">
-      <img src="/assets/EduVault.png" alt="" width="80" height="80" />
-      <span className="spinner" aria-hidden="true" />
+      <img src="/assets/EduVault.png" alt="" width="280" height="185" />
+      <div
+        className="loading-progress"
+        role="progressbar"
+        aria-label="Chargement des pages"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow={progress}
+      >
+        <span className="loading-progress-fill" style={{ width: `${progress}%` }} />
+      </div>
     </div>
   );
 }
@@ -281,7 +295,7 @@ function LegacyPage({ loadTemplate }) {
     return <p role="alert">{templateError}</p>;
   }
   if (!page) {
-    return <LoadingScreen />;
+    return <LoadingScreen progress={0} />;
   }
 
   return (
@@ -296,10 +310,61 @@ function LegacyPage({ loadTemplate }) {
   );
 }
 
+function StartupPage({ loadTemplate }) {
+  const [startupComplete, setStartupComplete] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    let completedTemplates = 0;
+    const startedAt = performance.now();
+    const updateProgress = () => {
+      const elapsedProgress = ((performance.now() - startedAt) / minimumStartupDuration) * 70;
+      const loadedProgress = (completedTemplates / startupTemplates.length) * 20;
+      setProgress(Math.floor(Math.min(90, elapsedProgress + loadedProgress)));
+    };
+    const progressTimer = window.setInterval(updateProgress, 50);
+
+    const preloadPages = async () => {
+      const results = await Promise.allSettled(
+        startupTemplates.map(async (loadPageTemplate) => {
+          await loadPageTemplate();
+          completedTemplates += 1;
+          updateProgress();
+        })
+      );
+      const failures = results.filter((result) => result.status === 'rejected');
+      failures.forEach((result) => {
+        console.error('Impossible de précharger un modèle de page EduVault.', result.reason);
+      });
+
+      const remainingTime = Math.max(0, minimumStartupDuration - (performance.now() - startedAt));
+      await new Promise((resolve) => window.setTimeout(resolve, remainingTime));
+      if (cancelled) return;
+
+      setProgress(100);
+      setStartupComplete(true);
+    };
+
+    preloadPages();
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(progressTimer);
+    };
+  }, []);
+
+  if (!startupComplete) {
+    return <LoadingScreen progress={progress} />;
+  }
+
+  return <LegacyPage loadTemplate={loadTemplate} />;
+}
+
 function App() {
   const loadTemplate = getPageTemplateLoader(window.location.pathname);
   if (!loadTemplate) return <NotFoundPage />;
-  return <LegacyPage loadTemplate={loadTemplate} />;
+  return <StartupPage loadTemplate={loadTemplate} />;
 }
 
 export default App;

@@ -117,7 +117,6 @@
         if (toggleViewBtn) toggleViewBtn.disabled = true;
         for (const button of [
             document.querySelector("#download-document"),
-            document.querySelector("#print-document"),
             document.querySelector("#previous-page"),
             document.querySelector("#next-page"),
             document.querySelector("#zoom-in"),
@@ -409,6 +408,7 @@
         document.documentElement.classList.toggle("has-fullscreen", active);
         document.body.style.overflow = active && !nativeFullscreenElement() ? "hidden" : "";
         if (fullscreenText) fullscreenText.textContent = active ? "Quitter plein écran" : "Plein écran";
+        if (expandWidthText) expandWidthText.textContent = active ? "Quitter plein écran" : "Plein écran";
         if (exitFullscreenBtn) exitFullscreenBtn.hidden = !active;
         setTimeout(adjustFitWidth, 150);
     };
@@ -442,6 +442,7 @@
     };
 
     btnFullscreen?.addEventListener("click", () => (isFullscreen() ? exitFullscreen() : enterFullscreen()));
+    btnExpandWidth?.addEventListener("click", () => (isFullscreen() ? exitFullscreen() : enterFullscreen()));
     exitFullscreenBtn?.addEventListener("click", exitFullscreen);
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && readerContainer?.classList.contains("is-fullscreen") && !nativeFullscreenElement()) {
@@ -453,17 +454,6 @@
             if (!nativeFullscreenElement()) readerContainer?.classList.remove("is-fullscreen");
             syncFullscreenUI();
         });
-    });
-
-    // Pleine Largeur du lecteur
-    btnExpandWidth?.addEventListener("click", () => {
-        const readerMain = document.querySelector(".reader-main");
-        readerMain?.classList.toggle("is-full-width");
-        const isExpanded = readerMain?.classList.contains("is-full-width");
-        if (expandWidthText) {
-            expandWidthText.textContent = isExpanded ? "Largeur standard" : "Pleine largeur";
-        }
-        setTimeout(adjustFitWidth, 100);
     });
 
     // Navigation page par page
@@ -542,11 +532,6 @@
             console.error("Téléchargement du PDF original impossible :", error);
             window.EduVaultAuth?.showToast(error.message || "Le PDF ne peut pas être téléchargé.", "error");
         }
-    });
-
-    // Imprimer
-    document.querySelector("#print-document")?.addEventListener("click", () => {
-        window.print();
     });
 
     // Navigation au clavier

@@ -100,6 +100,19 @@
         cursor: none !important;
     }
 
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) button,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) button *,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .button,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .button *,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .icon-button,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .icon-button *,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .avatar-button,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) .avatar-button *,
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) [role="button"],
+    html.has-custom-cursor:not(.has-open-dialog):not(.has-fullscreen) [role="button"] * {
+        cursor: pointer !important;
+    }
+
     .cursor-dot,
     .cursor-ring {
         position: fixed;

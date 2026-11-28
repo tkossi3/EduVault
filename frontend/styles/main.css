@@ -57,8 +57,25 @@ button {
     border: none;
 }
 
+button,
+button *,
+.button,
+.button *,
+.icon-button,
+.icon-button *,
+.avatar-button,
+.avatar-button *,
+[role="button"],
+[role="button"] * {
+    cursor: pointer;
+}
+
 img {
     max-width: 100%;
+}
+
+img[src$="EduVault.png"] {
+    object-fit: contain;
 }
 
 .skip-link {
@@ -121,6 +138,7 @@ img {
     display: block;
     width: 36px;
     height: 36px;
+    object-fit: contain;
     filter: drop-shadow(0 2px 6px rgba(30, 58, 138, 0.18));
 }
 

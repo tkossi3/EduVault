@@ -697,12 +697,6 @@
 }
 
 /* PLEINE LARGEUR & PLEIN ÉCRAN DU LECTEUR */
-.reader-main.is-full-width {
-    width: min(98vw, 1600px) !important;
-    max-width: 98vw !important;
-    margin-inline: auto !important;
-}
-
 .reader-viewer-container:fullscreen,
 .reader-viewer-container.is-fullscreen {
     position: fixed !important;
@@ -1925,10 +1919,24 @@
 }
 
 .reader-viewer-container.is-fullscreen .reader-toolbar {
+    justify-content: center;
     position: sticky;
     top: 0;
     z-index: 2;
     flex-wrap: wrap;
+}
+
+.reader-viewer-container.is-fullscreen .reader-toolbar > #page-nav-group,
+.reader-viewer-container.is-fullscreen .reader-toolbar > #continuous-info-group,
+.reader-viewer-container.is-fullscreen #reader-mode-tag {
+    display: none !important;
+}
+
+.reader-viewer-container.is-fullscreen .reader-toolbar > .reader-toolbar-group:last-child {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
 }
 
 .reader-viewer-container.is-fullscreen .reader-viewport {

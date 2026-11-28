@@ -62,7 +62,25 @@ vercel --prod
 
 ## 🔄 Configuration de routage
 
-Vercel construit les neuf entrées HTML React de Vite et publie `frontend/dist`, qui contient aussi les ressources statiques historiques nécessaires au fonctionnement des pages. 
+Vercel construit les pages de Vite et publie `frontend/dist`, qui contient aussi les ressources statiques historiques nécessaires au fonctionnement des pages.
+
+---
+
+## 🔎 Référencement Google
+
+Après le déploiement, les pages légales et les fichiers d'indexation sont disponibles à ces adresses :
+
+- Politique de confidentialité : <https://eduvaultcampus.vercel.app/pages/privacy>
+- Conditions d'utilisation : <https://eduvaultcampus.vercel.app/pages/terms>
+- Sitemap : <https://eduvaultcampus.vercel.app/sitemap.xml>
+- Robots : <https://eduvaultcampus.vercel.app/robots.txt>
+
+1. Ouvrez [Google Search Console](https://search.google.com/search-console) et ajoutez la propriété préfixe d'URL `https://eduvaultcampus.vercel.app/`.
+2. Vérifiez la propriété avec la méthode proposée par Google. Si la vérification exige un accès DNS, reliez d'abord un domaine personnalisé à Vercel; le sous-domaine `vercel.app` est partagé.
+3. Dans **Sitemaps**, soumettez `https://eduvaultcampus.vercel.app/sitemap.xml`.
+4. Utilisez **Inspection de l'URL** pour demander l'indexation de l'accueil et des pages publiques. L'indexation dépend de Google et peut prendre plusieurs jours; elle n'est pas garantie.
+
+La page d'accueil contient les métadonnées de partage et les pages privées sont exclues de l'indexation. Pour améliorer les résultats, gardez des descriptions utiles et des documents publics réellement accessibles; l'envoi du sitemap ne garantit pas une position donnée.
 
 ---
 

@@ -50,6 +50,11 @@
                         <span>Continuer avec Google</span>
                     </button>
 
+                    <label class="auth-legal-consent" id="auth-legal-consent" for="auth-legal-consent-checkbox" style="display: none;">
+                        <input id="auth-legal-consent-checkbox" type="checkbox">
+                        <span>J’accepte les <a href="/pages/terms" target="_blank" rel="noopener noreferrer">Conditions d’utilisation</a> et reconnais avoir lu la <a href="/pages/privacy" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.</span>
+                    </label>
+
                     <div class="dialog-divider"><span>ou avec votre e-mail</span></div>
 
                     <form id="auth-main-form">
@@ -150,6 +155,8 @@
         const switchBtn = document.querySelector("#auth-switch-mode-btn");
         const eyebrow = document.querySelector("#auth-eyebrow");
         const feedback = document.querySelector("#auth-feedback");
+        const legalConsent = document.querySelector("#auth-legal-consent");
+        const legalConsentCheckbox = document.querySelector("#auth-legal-consent-checkbox");
 
         if (feedback) feedback.textContent = "";
 
@@ -164,6 +171,7 @@
             if (modalMessage) modalMessage.textContent = "Rejoignez votre campus pour partager et consulter les ressources certifiées.";
             if (submitBtn) submitBtn.textContent = "Créer mon compte";
             if (switchBtn) switchBtn.textContent = "Déjà un compte ? Se connecter";
+            if (legalConsent) legalConsent.style.display = "flex";
         } else {
             tabLogin?.classList.add("is-active");
             tabLogin?.setAttribute("aria-selected", "true");
@@ -175,6 +183,8 @@
             if (modalMessage) modalMessage.textContent = "Accédez à votre coffre académique, téléchargez vos supports et gérez vos documents.";
             if (submitBtn) submitBtn.textContent = "Se connecter";
             if (switchBtn) switchBtn.textContent = "Pas encore de compte ? S'inscrire";
+            if (legalConsent) legalConsent.style.display = "none";
+            if (legalConsentCheckbox) legalConsentCheckbox.checked = false;
         }
     };
 
@@ -489,6 +499,10 @@
             const institution = instSelect?.value || "École Polytechnique de Lomé (EPL)";
 
             if (feedback) feedback.textContent = "";
+            if (currentAuthTab === "signup" && !document.querySelector("#auth-legal-consent-checkbox")?.checked) {
+                if (feedback) feedback.textContent = "Veuillez accepter les conditions et consulter la politique de confidentialité.";
+                return;
+            }
 
             if (!client) {
                 if (feedback) {
@@ -544,6 +558,11 @@
 
         // Google sign-in
         document.querySelector("#google-sign-in")?.addEventListener("click", async () => {
+            if (currentAuthTab === "signup" && !document.querySelector("#auth-legal-consent-checkbox")?.checked) {
+                const feedback = document.querySelector("#auth-feedback");
+                if (feedback) feedback.textContent = "Veuillez accepter les conditions et consulter la politique de confidentialité.";
+                return;
+            }
             if (!client) {
                 const feedback = document.querySelector("#auth-feedback");
                 if (feedback) {

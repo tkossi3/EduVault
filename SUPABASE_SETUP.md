@@ -1,6 +1,6 @@
 # Configurer Supabase et Google pour EduVault
 
-Ce guide part de zéro : aucun projet Supabase n'existe. Suivez les étapes dans l'ordre. Comptez environ 30 minutes.
+Ce guide documente la configuration Supabase et l'activation de Google OAuth pour EduVault. Le projet Supabase indiqué ci-dessous existe déjà; les étapes marquées comme terminées ne sont à refaire que si vous recréez le projet.
 
 **Avant de commencer**, gardez trois onglets ouverts, tous connectés avec le compte `kossivitinek@gmail.com` :
 
@@ -119,11 +119,17 @@ C'est l'écran « Continuer vers EduVault » que voit l'utilisateur.
    - Adresse e-mail d'assistance : `kossivitinek@gmail.com`
 3. **Audience** : choisissez **Externe**.
 4. **Coordonnées** : `kossivitinek@gmail.com`. Acceptez les conditions, puis cliquez sur **Créer**.
-5. Dans **Branding** (ou **Personnalisation de la marque**), ajoutez dans **Domaines autorisés** :
+5. Dans **Branding** (ou **Personnalisation de la marque**), renseignez les liens publics :
+   - Page d'accueil : `https://eduvaultcampus.vercel.app/`
+   - Règles de confidentialité : `https://eduvaultcampus.vercel.app/pages/privacy`
+   - Conditions d'utilisation : `https://eduvaultcampus.vercel.app/pages/terms`
+6. Dans **Domaines autorisés**, ajoutez :
    - `vercel.app`
    - `supabase.co`
-6. Dans **Accès aux données** (*Data access*), cliquez sur **Ajouter ou supprimer des champs d'application** et cochez `.../auth/userinfo.email`, `.../auth/userinfo.profile` et `openid`. Enregistrez.
-7. Dans **Audience**, cliquez sur **Publier l'application** pour passer en **Production**. Sans cette étape, seuls les comptes ajoutés comme « utilisateurs de test » peuvent se connecter. Avec ces trois champs d'application de base, Google ne demande pas de vérification.
+7. Dans **Accès aux données** (*Data access*), cliquez sur **Ajouter ou supprimer des champs d'application** et cochez `.../auth/userinfo.email`, `.../auth/userinfo.profile` et `openid`. Enregistrez.
+8. Dans **Audience**, cliquez sur **Publier l'application** pour passer en **Production**. Sans cette étape, seuls les comptes ajoutés comme « utilisateurs de test » peuvent se connecter. Avec ces trois champs d'application de base, Google ne demande pas de vérification.
+
+> Les URLs de confidentialité et des conditions ne seront accessibles qu'après le déploiement des changements. Si Google exige une preuve de propriété du domaine, un domaine partagé `vercel.app` peut ne pas suffire : reliez un domaine personnalisé à Vercel et vérifiez-le auprès de Google.
 
 ### 6.3 Créer l'identifiant OAuth
 
@@ -134,9 +140,9 @@ C'est l'écran « Continuer vers EduVault » que voit l'utilisateur.
    - `https://eduvaultcampus.vercel.app`
    - `http://localhost:5173`
 5. **URI de redirection autorisés**, ajoutez **exactement** :
-   - `https://VOTRE-PROJECT-REF.supabase.co/auth/v1/callback`
+   - `https://eyvkvqnyzwjeeweledro.supabase.co/auth/v1/callback`
 
-   Remplacez `VOTRE-PROJECT-REF` par l'identifiant de l'étape 4. Supabase affiche aussi cette adresse toute prête à l'étape 7 (champ **Callback URL**) : vous pouvez la copier depuis là.
+   Supabase affiche aussi cette adresse dans le champ **Callback URL** de l'étape 7 : vérifiez qu'elle correspond exactement.
 6. Cliquez sur **Créer**. Copiez l'**ID client** (il se termine par `.apps.googleusercontent.com`) et le **Code secret du client** (il commence par `GOCSPX-`).
 
 > Ces deux valeurs vont **uniquement dans Supabase** (étape 7), jamais dans le code du site.

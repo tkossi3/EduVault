@@ -5,6 +5,7 @@
     const form = document.querySelector("#standalone-login-form, #standalone-register-form");
     const feedback = document.querySelector("#login-feedback, #register-feedback");
     const googleButton = document.querySelector("#login-google-btn, #signup-google-btn");
+    const legalConsent = document.querySelector("#signup-legal-consent");
 
     if (!form || !feedback) return;
 
@@ -41,6 +42,10 @@
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (isSignup && !legalConsent?.checked) {
+            showFeedback("Veuillez accepter les conditions et consulter la politique de confidentialité.");
+            return;
+        }
         if (!requireClient()) return;
 
         const values = new FormData(form);
@@ -92,6 +97,10 @@
     });
 
     googleButton?.addEventListener("click", async () => {
+        if (isSignup && !legalConsent?.checked) {
+            showFeedback("Veuillez accepter les conditions et consulter la politique de confidentialité.");
+            return;
+        }
         if (!requireClient()) return;
         setBusy(true);
         showFeedback("");

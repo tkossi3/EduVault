@@ -19,7 +19,7 @@ const copyStaticResources = {
       )
     );
     await Promise.all(
-      ['manifest.json', 'sw.js'].map((file) =>
+      ['manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml'].map((file) =>
         cp(resolve(frontendRoot, file), resolve(outputDirectory, file))
       )
     );
@@ -35,6 +35,8 @@ export default defineConfig({
         notFound: resolve(frontendRoot, '404.html'),
         documentView: resolve(frontendRoot, 'pages/document-view.html'),
         library: resolve(frontendRoot, 'pages/library.html'),
+        privacy: resolve(frontendRoot, 'pages/privacy.html'),
+        terms: resolve(frontendRoot, 'pages/terms.html'),
         login: resolve(frontendRoot, 'pages/login.html'),
         notifications: resolve(frontendRoot, 'pages/notifications.html'),
         moderation: resolve(frontendRoot, 'pages/moderation.html'),

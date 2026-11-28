@@ -1,0 +1,140 @@
+.legal-page-shell {
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text);
+}
+
+.legal-header,
+.legal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(1040px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.legal-header {
+    min-height: 84px;
+    border-bottom: 1px solid var(--line);
+}
+
+.legal-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.legal-header nav a,
+.legal-footer a,
+.legal-content a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-content {
+    width: min(880px, calc(100% - 40px));
+    margin: 36px auto 64px;
+    padding: clamp(24px, 5vw, 56px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    line-height: 1.75;
+}
+
+.legal-content h1,
+.legal-content h2 {
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.25;
+}
+
+.legal-content h1 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 5vw, 42px);
+}
+
+.legal-content h2 {
+    margin: 32px 0 10px;
+    font-size: 20px;
+}
+
+.legal-content p,
+.legal-content li {
+    color: var(--text-secondary);
+}
+
+.legal-content ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 24px;
+}
+
+.legal-updated {
+    margin-top: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.legal-related {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.legal-footer {
+    min-height: 72px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-legal-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-legal-consent input {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    accent-color: var(--accent);
+}
+
+.auth-legal-consent a,
+.auth-legal-links a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.auth-legal-links {
+    margin: 10px 0 0;
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .legal-header,
+    .legal-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+    }
+
+    .legal-header nav {
+        gap: 12px;
+    }
+
+    .legal-content {
+        margin: 20px auto 36px;
+    }
+}

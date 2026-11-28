@@ -94,8 +94,6 @@
     const toggleViewText = document.querySelector("#toggle-view-text");
     const btnFullscreen = document.querySelector("#btn-fullscreen");
     const fullscreenText = document.querySelector("#fullscreen-text");
-    const btnExpandWidth = document.querySelector("#btn-expand-width");
-    const expandWidthText = document.querySelector("#expand-width-text");
 
     let pdfDoc = null;
     let pageNum = 1;
@@ -408,7 +406,6 @@
         document.documentElement.classList.toggle("has-fullscreen", active);
         document.body.style.overflow = active && !nativeFullscreenElement() ? "hidden" : "";
         if (fullscreenText) fullscreenText.textContent = active ? "Quitter plein écran" : "Plein écran";
-        if (expandWidthText) expandWidthText.textContent = active ? "Quitter plein écran" : "Plein écran";
         if (exitFullscreenBtn) exitFullscreenBtn.hidden = !active;
         setTimeout(adjustFitWidth, 150);
     };
@@ -442,7 +439,6 @@
     };
 
     btnFullscreen?.addEventListener("click", () => (isFullscreen() ? exitFullscreen() : enterFullscreen()));
-    btnExpandWidth?.addEventListener("click", () => (isFullscreen() ? exitFullscreen() : enterFullscreen()));
     exitFullscreenBtn?.addEventListener("click", exitFullscreen);
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && readerContainer?.classList.contains("is-fullscreen") && !nativeFullscreenElement()) {

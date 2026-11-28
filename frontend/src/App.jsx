@@ -25,7 +25,65 @@ const pageTemplates = {
 
 function getPageTemplateLoader(pathname) {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  return pageTemplates[normalizedPath] || pageTemplates['/'];
+  return pageTemplates[normalizedPath];
+}
+
+function LoadingScreen() {
+  return (
+    <div className="app-loading-screen" role="status" aria-label="Chargement d’EduVault">
+      <img src="/assets/EduVault.png" alt="" width="80" height="80" />
+      <span className="spinner" aria-hidden="true" />
+    </div>
+  );
+}
+
+function NotFoundPage() {
+  const [secondsRemaining, setSecondsRemaining] = useState(10);
+
+  useEffect(() => {
+    const countdown = window.setInterval(() => {
+      setSecondsRemaining((seconds) => Math.max(0, seconds - 1));
+    }, 1000);
+    const redirect = window.setTimeout(() => {
+      window.location.replace('/');
+    }, 10000);
+
+    return () => {
+      window.clearInterval(countdown);
+      window.clearTimeout(redirect);
+    };
+  }, []);
+
+  return (
+    <main className="not-found-page">
+      <header className="not-found-header">
+        <a className="brand" href="/" aria-label="EduVault, accueil">
+          <img src="/assets/EduVault.png" alt="" width="40" height="40" />
+          <span>Edu<span className="brand-accent">Vault</span></span>
+        </a>
+        <nav className="not-found-nav" aria-label="Navigation principale">
+          <a href="/">Explorer</a>
+          <a href="/pages/library.html">Bibliothèque</a>
+          <a href="/pages/parcours.html">Universités</a>
+        </nav>
+      </header>
+      <section className="not-found-content">
+        <div className="not-found-copy">
+          <p className="not-found-code" aria-label="Erreur 404">404</p>
+          <h1>Page introuvable</h1>
+          <p>Cette adresse ne mène nulle part. Le document recherché n’a pas été trouvé.</p>
+          <a className="button button-primary" href="/">Retour à l’accueil</a>
+          <p className="not-found-countdown">
+            Retour automatique à l’accueil dans <strong>{secondsRemaining}</strong> s.
+          </p>
+        </div>
+        <div className="not-found-stage" aria-hidden="true">
+          <img src="/assets/EduVault.png" alt="" width="320" height="214" />
+          <div className="not-found-platform" />
+        </div>
+      </section>
+    </main>
+  );
 }
 
 function LegacyPage({ loadTemplate }) {
@@ -35,7 +93,6 @@ function LegacyPage({ loadTemplate }) {
 
   useEffect(() => {
     let cancelled = false;
-    setSource('');
     setTemplateError('');
     setScriptError('');
 
@@ -224,7 +281,7 @@ function LegacyPage({ loadTemplate }) {
     return <p role="alert">{templateError}</p>;
   }
   if (!page) {
-    return <p role="status">Chargement de la page…</p>;
+    return <LoadingScreen />;
   }
 
   return (
@@ -241,6 +298,7 @@ function LegacyPage({ loadTemplate }) {
 
 function App() {
   const loadTemplate = getPageTemplateLoader(window.location.pathname);
+  if (!loadTemplate) return <NotFoundPage />;
   return <LegacyPage loadTemplate={loadTemplate} />;
 }
 

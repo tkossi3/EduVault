@@ -32,6 +32,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         explorer: resolve(frontendRoot, 'index.html'),
+        notFound: resolve(frontendRoot, '404.html'),
         documentView: resolve(frontendRoot, 'pages/document-view.html'),
         library: resolve(frontendRoot, 'pages/library.html'),
         login: resolve(frontendRoot, 'pages/login.html'),

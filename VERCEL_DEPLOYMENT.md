@@ -40,6 +40,7 @@ Le lecteur affiche le fichier PDF original via un lien temporaire Supabase. Si l
 ### Étape 4 : Déployer
 1. Cliquez sur **"Deploy"**.
 2. Patientez quelques secondes : Vercel génère votre URL publique (ex: `https://eduvault.vercel.app`).
+3. Pour une validation de marque Google, ajoutez ensuite un domaine personnalisé que vous possédez dans **Project → Settings → Domains**, puis configurez les enregistrements DNS indiqués par Vercel. Le sous-domaine partagé `vercel.app` ne prouve pas que vous possédez le domaine.
 
 ---
 
@@ -76,8 +77,8 @@ Après le déploiement, les pages légales et les fichiers d'indexation sont dis
 - Robots : <https://eduvaultcampus.vercel.app/robots.txt>
 
 1. Ouvrez [Google Search Console](https://search.google.com/search-console) et ajoutez la propriété préfixe d'URL `https://eduvaultcampus.vercel.app/`.
-2. Vérifiez la propriété avec la méthode proposée par Google. Si la vérification exige un accès DNS, reliez d'abord un domaine personnalisé à Vercel; le sous-domaine `vercel.app` est partagé.
-3. Dans **Sitemaps**, soumettez `https://eduvaultcampus.vercel.app/sitemap.xml`.
+2. Vérifiez la propriété avec la méthode proposée par Google. Pour résoudre l'erreur de validation de la marque affichée dans Google Cloud, utilisez plutôt une propriété pour votre domaine personnalisé et prouvez-en la propriété avec l'enregistrement DNS TXT proposé par Search Console. Le compte Google propriétaire de cette propriété doit aussi être associé au projet Google Cloud.
+3. Après avoir relié le domaine personnalisé à Vercel, utilisez-le comme domaine principal du site et soumettez `https://VOTRE-DOMAINE/sitemap.xml` dans **Sitemaps**. Les métadonnées canoniques, `robots.txt`, le sitemap et les URL de marque OAuth doivent tous utiliser le même domaine.
 4. Utilisez **Inspection de l'URL** pour demander l'indexation de l'accueil et des pages publiques. L'indexation dépend de Google et peut prendre plusieurs jours; elle n'est pas garantie.
 
 La page d'accueil contient les métadonnées de partage et les pages privées sont exclues de l'indexation. Pour améliorer les résultats, gardez des descriptions utiles et des documents publics réellement accessibles; l'envoi du sitemap ne garantit pas une position donnée.

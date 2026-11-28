@@ -119,17 +119,17 @@ C'est l'écran « Continuer vers EduVault » que voit l'utilisateur.
    - Adresse e-mail d'assistance : `kossivitinek@gmail.com`
 3. **Audience** : choisissez **Externe**.
 4. **Coordonnées** : `kossivitinek@gmail.com`. Acceptez les conditions, puis cliquez sur **Créer**.
-5. Dans **Branding** (ou **Personnalisation de la marque**), renseignez les liens publics :
-   - Page d'accueil : `https://eduvaultcampus.vercel.app/`
-   - Règles de confidentialité : `https://eduvaultcampus.vercel.app/pages/privacy`
-   - Conditions d'utilisation : `https://eduvaultcampus.vercel.app/pages/terms`
-6. Dans **Domaines autorisés**, ajoutez :
-   - `vercel.app`
-   - `supabase.co`
+5. Dans **Branding** (ou **Personnalisation de la marque**), renseignez les liens publics sur votre domaine personnalisé :
+   - Page d'accueil : `https://VOTRE-DOMAINE/`
+   - Règles de confidentialité : `https://VOTRE-DOMAINE/pages/privacy`
+   - Conditions d'utilisation : `https://VOTRE-DOMAINE/pages/terms`
+6. Dans **Domaines autorisés**, ajoutez le domaine racine que vous possédez (`VOTRE-DOMAINE`, sans `https://` ni chemin). Ajoutez aussi `supabase.co` si Google le demande pour l'URI de retour Supabase.
 7. Dans **Accès aux données** (*Data access*), cliquez sur **Ajouter ou supprimer des champs d'application** et cochez `.../auth/userinfo.email`, `.../auth/userinfo.profile` et `openid`. Enregistrez.
-8. Dans **Audience**, cliquez sur **Publier l'application** pour passer en **Production**. Sans cette étape, seuls les comptes ajoutés comme « utilisateurs de test » peuvent se connecter. Avec ces trois champs d'application de base, Google ne demande pas de vérification.
+8. Dans **Audience**, cliquez sur **Publier l'application** pour passer en **Production**. Sans cette étape, seuls les comptes ajoutés comme « utilisateurs de test » peuvent se connecter. Les champs d'application de base évitent une vérification d'accès à des données sensibles ou restreintes, mais ne remplacent pas la validation de la marque et du domaine.
 
-> Les URLs de confidentialité et des conditions ne seront accessibles qu'après le déploiement des changements. Si Google exige une preuve de propriété du domaine, un domaine partagé `vercel.app` peut ne pas suffire : reliez un domaine personnalisé à Vercel et vérifiez-le auprès de Google.
+> **Important — erreur affichée par Google :** `eduvaultcampus.vercel.app` est un sous-domaine partagé de Vercel, et Google indique qu'il n'est pas enregistré à votre nom. Ajouter `vercel.app` aux domaines autorisés ne prouve pas que vous en êtes propriétaire. Il faut relier à Vercel un domaine personnalisé dont vous contrôlez le DNS, puis vérifier sa propriété dans [Google Search Console](https://search.google.com/search-console) avec un enregistrement DNS TXT. Utilisez le même domaine pour l'accueil, la politique et les conditions. Associez au projet Google Cloud le compte Google qui possède la propriété vérifiée. Après le changement de domaine, mettez aussi à jour les URL canoniques, le sitemap et la configuration du site.
+
+> La politique de confidentialité doit décrire explicitement comment EduVault accède aux données Google, les utilise, les stocke et les partage. Le texte a été précisé dans la page `/pages/privacy`; publiez ces changements avant de demander une nouvelle validation. La page d'accueil doit être publique, présenter le fonctionnement du site et comporter des liens vers la politique et les conditions.
 
 ### 6.3 Créer l'identifiant OAuth
 
@@ -137,7 +137,7 @@ C'est l'écran « Continuer vers EduVault » que voit l'utilisateur.
 2. **+ Créer des identifiants** → **ID client OAuth**.
 3. **Type d'application** : **Application Web**. **Nom** : `EduVault Web`.
 4. **Origines JavaScript autorisées**, ajoutez :
-   - `https://eduvaultcampus.vercel.app`
+   - `https://VOTRE-DOMAINE`
    - `http://localhost:5173`
 5. **URI de redirection autorisés**, ajoutez **exactement** :
    - `https://eyvkvqnyzwjeeweledro.supabase.co/auth/v1/callback`

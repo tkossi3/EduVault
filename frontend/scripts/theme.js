@@ -23,10 +23,12 @@
         localStorage.setItem(key, theme);
         const themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) themeColor.content = theme === "dark" ? "#0b1120" : "#f8fafc";
+        window.EduVaultBranding?.apply(theme);
         updateButtons(theme);
     };
 
     const initThemeControls = () => {
+        window.EduVaultBranding?.apply(document.documentElement.dataset.theme || "light");
         updateButtons(document.documentElement.dataset.theme || "light");
 
         document.querySelectorAll("[data-theme-toggle]").forEach((button) => {

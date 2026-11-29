@@ -1073,7 +1073,7 @@ textarea.field-control {
 
 .app-loading-screen img {
     width: min(280px, 72vw);
-    height: 185px;
+    height: min(280px, 72vw);
     object-fit: contain;
 }
 

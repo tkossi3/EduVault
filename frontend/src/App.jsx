@@ -28,15 +28,27 @@ const startupTemplates = Object.entries(pageTemplates)
   .map(([, loadTemplate]) => loadTemplate);
 const minimumStartupDuration = 3000;
 
+function shouldShowStartupScreen() {
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (navigationType === 'reload') {
+    window.EduVaultNavigation?.consumeInternal?.();
+    return true;
+  }
+  const isHistoryNavigation = navigationType === 'back_forward';
+  const isInternalNavigation = window.EduVaultNavigation?.consumeInternal?.() || false;
+  return !isHistoryNavigation && !isInternalNavigation;
+}
+
 function getPageTemplateLoader(pathname) {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   return pageTemplates[normalizedPath];
 }
 
 function LoadingScreen({ progress = 0 }) {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   return (
     <div className="app-loading-screen" role="status" aria-label="Chargement d’EduVault">
-      <img src="/assets/EduVault.png" alt="" width="280" height="185" />
+      <img src={`/assets/eduvault-logo-${theme}.png`} alt="" width="280" height="280" />
       <div
         className="loading-progress"
         role="progressbar"
@@ -53,6 +65,7 @@ function LoadingScreen({ progress = 0 }) {
 
 function NotFoundPage() {
   const [secondsRemaining, setSecondsRemaining] = useState(10);
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 
   useEffect(() => {
     const countdown = window.setInterval(() => {
@@ -72,7 +85,7 @@ function NotFoundPage() {
     <main className="not-found-page">
       <header className="not-found-header">
         <a className="brand" href="/" aria-label="EduVault, accueil">
-          <img src="/assets/EduVault.png" alt="" width="40" height="40" />
+          <img src="/assets/eduvault-logo-light.png" alt="" width="40" height="40" />
           <span>Edu<span className="brand-accent">Vault</span></span>
         </a>
         <nav className="not-found-nav" aria-label="Navigation principale">
@@ -92,7 +105,7 @@ function NotFoundPage() {
           </p>
         </div>
         <div className="not-found-stage" aria-hidden="true">
-          <img src="/assets/EduVault.png" alt="" width="320" height="214" />
+          <img src={`/assets/eduvault-logo-${theme}.png`} alt="" width="280" height="280" />
           <div className="not-found-platform" />
         </div>
       </section>
@@ -311,10 +324,12 @@ function LegacyPage({ loadTemplate }) {
 }
 
 function StartupPage({ loadTemplate }) {
-  const [startupComplete, setStartupComplete] = useState(false);
+  const [startupComplete, setStartupComplete] = useState(() => !shouldShowStartupScreen());
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (startupComplete) return undefined;
+
     let cancelled = false;
     let completedTemplates = 0;
     const startedAt = performance.now();
@@ -352,7 +367,7 @@ function StartupPage({ loadTemplate }) {
       cancelled = true;
       window.clearInterval(progressTimer);
     };
-  }, []);
+  }, [startupComplete]);
 
   if (!startupComplete) {
     return <LoadingScreen progress={progress} />;

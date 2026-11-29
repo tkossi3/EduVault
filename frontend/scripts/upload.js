@@ -615,7 +615,9 @@
             }
 
             feedback.textContent = "Document déposé avec succès ! Ouverture immédiate du lecteur…";
-            location.href = `document-view.html?id=${encodeURIComponent(created.id)}`;
+            const documentUrl = `document-view.html?id=${encodeURIComponent(created.id)}`;
+            window.EduVaultNavigation?.markInternal(documentUrl);
+            location.href = documentUrl;
         } catch (error) {
             feedback.className = "form-feedback";
             feedback.textContent = "Une erreur est survenue lors de l'enregistrement : " + error.message;

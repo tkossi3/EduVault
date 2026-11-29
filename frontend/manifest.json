@@ -10,6 +10,6 @@
   "background_color": "#f8fafc",
   "theme_color": "#1e3a8a",
   "icons": [
-    { "src": "/assets/EduVault-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/assets/eduvault-icon-light.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

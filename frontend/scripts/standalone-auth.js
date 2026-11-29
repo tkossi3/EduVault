@@ -86,6 +86,7 @@
             saveAuthenticatedProfile(result.data.user, profile);
             showFeedback(isSignup ? "Compte créé. Redirection…" : "Connexion réussie. Redirection…", true);
             window.setTimeout(() => {
+                window.EduVaultNavigation?.markInternal(`${window.location.origin}/pages/profile`);
                 window.location.assign(`${window.location.origin}/pages/profile`);
             }, 350);
         } catch (error) {

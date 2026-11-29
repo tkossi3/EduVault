@@ -399,6 +399,7 @@
             auth.showToast("Vous avez été déconnecté avec succès.", "info");
             document.dispatchEvent(new CustomEvent("eduvault:auth_state_changed", { detail: { isLoggedIn: false } }));
             setTimeout(() => {
+                window.EduVaultNavigation?.markInternal("login.html");
                 window.location.href = "login.html";
             }, 500);
         }
